@@ -17,13 +17,13 @@ impl Handler<'_> for ClassValidator {
                 if let Some(replacement) = self.get_replacement(&npc.class, context) {
                     println!(
                         "Npc {} has class {} which should be {}",
-                        &npc.id, &npc.class, replacement
+                        npc.id, npc.class, replacement
                     );
                 }
                 if npc.class.eq_ignore_ascii_case("guard")
                     && npc.faction.eq_ignore_ascii_case("T_Mw_Ordinators")
                 {
-                    println!("Npc {} should belong to faction Temple", &npc.id);
+                    println!("Npc {} should belong to faction Temple", npc.id);
                 }
             }
         }

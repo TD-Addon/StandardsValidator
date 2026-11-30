@@ -62,7 +62,7 @@ impl Project {
     }
 
     pub fn has_local(&self, id: &str) -> bool {
-        return self.local.iter().any(|l| id.eq_ignore_ascii_case(l));
+        self.local.iter().any(|l| id.eq_ignore_ascii_case(l))
     }
 }
 

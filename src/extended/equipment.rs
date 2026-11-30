@@ -93,19 +93,17 @@ impl ExtendedHandler for EquipmentValidator {
                     clothing_to_equipment(r.data.clothing_type),
                 );
             }
-            TES3Object::Npc(r) => {
-                if last {
-                    if r.race.eq_ignore_ascii_case("T_Val_Imga") {
-                        if r.npc_flags.contains(NpcFlags::FEMALE) {
-                            self.rule = Rule::FemaleImga;
-                        } else {
-                            self.rule = Rule::MaleImga;
-                        }
-                    } else if r.race.eq_ignore_ascii_case("T_Aka_Tsaesci") {
-                        self.rule = Rule::Tsaesci;
-                    } else if r.race.eq_ignore_ascii_case("T_Arg_Naga") {
-                        self.rule = Rule::Naga;
+            TES3Object::Npc(r) if last => {
+                if r.race.eq_ignore_ascii_case("T_Val_Imga") {
+                    if r.npc_flags.contains(NpcFlags::FEMALE) {
+                        self.rule = Rule::FemaleImga;
+                    } else {
+                        self.rule = Rule::MaleImga;
                     }
+                } else if r.race.eq_ignore_ascii_case("T_Aka_Tsaesci") {
+                    self.rule = Rule::Tsaesci;
+                } else if r.race.eq_ignore_ascii_case("T_Arg_Naga") {
+                    self.rule = Rule::Naga;
                 }
             }
             _ => {}

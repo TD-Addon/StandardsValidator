@@ -147,13 +147,13 @@ impl Handler<'_> for CellValidator {
         }
         if let Some(count) = get_ref_count(reference) {
             let valid = if id == "gold_001" {
-                count >= 1 && count < 5
+                (1..5).contains(&count)
             } else if id == "gold_005" {
-                count >= 5 && count < 10
+                (5..10).contains(&count)
             } else if id == "gold_010" {
-                count >= 10 && count < 25
+                (10..25).contains(&count)
             } else if id == "gold_025" {
-                count >= 25 && count < 100
+                (25..100).contains(&count)
             } else if id == "gold_100" {
                 count >= 100
             } else {

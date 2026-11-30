@@ -102,11 +102,9 @@ impl ExtendedHandler for CellValidator {
                         .insert(record.editor_id_ascii_lowercase().into_owned());
                 }
             }
-            TES3Object::Npc(n) => {
-                if !n.is_dead() {
-                    self.inhabitants
-                        .insert(record.editor_id_ascii_lowercase().into_owned());
-                }
+            TES3Object::Npc(n) if !n.is_dead() => {
+                self.inhabitants
+                    .insert(record.editor_id_ascii_lowercase().into_owned());
             }
             _ => {}
         }

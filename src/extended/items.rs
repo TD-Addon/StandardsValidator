@@ -81,11 +81,9 @@ impl ExtendedHandler for OwnershipValidator {
                 self.items
                     .insert(record.editor_id_ascii_lowercase().into_owned());
             }
-            TES3Object::Cell(cell) => {
-                if last {
-                    self.cell_name = cell.editor_id().into_owned();
-                    self.is_dungeon = !cannot_sleep(cell);
-                }
+            TES3Object::Cell(cell) if last => {
+                self.cell_name = cell.editor_id().into_owned();
+                self.is_dungeon = !cannot_sleep(cell);
             }
             _ => {}
         }

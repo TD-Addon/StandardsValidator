@@ -52,7 +52,7 @@ impl fmt::Display for ParseError {
 
 impl Error for ParseError {
     fn description(&self) -> &str {
-        return self.message.as_str();
+        self.message.as_str()
     }
 }
 
@@ -76,13 +76,11 @@ impl Slice {
         if self.end <= self.start {
             return None;
         }
-        unsafe {
-            return Some(string.get_unchecked(self.start..self.end));
-        }
+        unsafe { Some(string.get_unchecked(self.start..self.end)) }
     }
 
     pub fn get_or_empty<'a>(&self, string: &'a str) -> &'a str {
-        return self.get(string).unwrap_or_default();
+        self.get(string).unwrap_or_default()
     }
 
     pub fn clear(&mut self) {
@@ -272,7 +270,7 @@ impl<'a> Parser<'a> {
                 }
             };
         }
-        return match state {
+        match state {
             ParseState::CloseTag => Err(ParseError::new(
                 "Unfinished closing tag </".to_string() + tag.get_or_empty(html),
                 tag.start,
@@ -281,13 +279,13 @@ impl<'a> Parser<'a> {
                 if let Some(t) = text.get(html) {
                     self.on_text(t);
                 }
-                return Ok(());
+                Ok(())
             }
             _ => Err(ParseError::new(
                 "Unfinished opening tag <".to_string() + tag.get_or_empty(html),
                 tag.start,
             )),
-        };
+        }
     }
 
     fn on_element(&mut self, tag: &str) {

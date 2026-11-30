@@ -192,7 +192,7 @@ struct FieldRules {
 
 impl Testable for FieldRules {
     fn test(&self, npc: &Npc, mode: &Mode) -> bool {
-        return !self.rules.iter().any(|r| !r.test(npc, mode));
+        !self.rules.iter().any(|r| !r.test(npc, mode))
     }
 }
 struct RulesPredicate {
@@ -202,7 +202,7 @@ struct RulesPredicate {
 
 impl Testable for RulesPredicate {
     fn test(&self, npc: &Npc, mode: &Mode) -> bool {
-        return self.rules.iter().any(|r| r.test(npc, mode));
+        self.rules.iter().any(|r| r.test(npc, mode))
     }
 }
 
@@ -212,7 +212,7 @@ struct SomeRules {
 
 impl Testable for SomeRules {
     fn test(&self, npc: &Npc, mode: &Mode) -> bool {
-        return self.rules.iter().any(|r| r.test(npc, mode));
+        self.rules.iter().any(|r| r.test(npc, mode))
     }
 }
 
@@ -282,7 +282,10 @@ impl RulesParser {
         part: BodypartId,
     ) -> Result<(), String> {
         for (model, ruleset, rules_opt) in definitions {
-            let mut predicate = RulesPredicate { rules: Vec::new(), name: ruleset };
+            let mut predicate = RulesPredicate {
+                rules: Vec::new(),
+                name: ruleset,
+            };
             if let Some(rules) = rules_opt {
                 predicate
                     .rules
