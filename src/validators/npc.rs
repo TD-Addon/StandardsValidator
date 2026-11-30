@@ -197,6 +197,7 @@ impl Testable for FieldRules {
 }
 struct RulesPredicate {
     rules: Vec<Rc<dyn Testable>>,
+    name: Option<&'static str>,
 }
 
 impl Testable for RulesPredicate {
@@ -281,7 +282,7 @@ impl RulesParser {
         part: BodypartId,
     ) -> Result<(), String> {
         for (model, ruleset, rules_opt) in definitions {
-            let mut predicate = RulesPredicate { rules: Vec::new() };
+            let mut predicate = RulesPredicate { rules: Vec::new(), name: ruleset };
             if let Some(rules) = rules_opt {
                 predicate
                     .rules
@@ -352,7 +353,11 @@ impl NpcValidator {
         let bodypart = part_id.to_lowercase();
         if let Some(rule) = rules.get(bodypart.as_str()) {
             if !rule.test(npc, mode) {
-                println!("Npc {} is using {} {}", npc.id, name, part_id);
+                if let Some(name) = rule.name {
+                    println!("Npc {} is using {} {} ({})", npc.id, name, part_id, name);
+                } else {
+                    println!("Npc {} is using {} {}", npc.id, name, part_id);
+                }
             }
         }
     }
@@ -380,7 +385,11 @@ impl NpcValidator {
         let item = item_id.to_lowercase();
         if let Some(rule) = self.items.get(item.as_str()) {
             if !rule.test(npc, mode) {
-                println!("Npc {} has item {}", npc.id, item_id);
+                if let Some(name) = rule.name {
+                    println!("Npc {} has item {} ({})", npc.id, item_id, name);
+                } else {
+                    println!("Npc {} has item {}", npc.id, item_id);
+                }
             }
         }
     }
